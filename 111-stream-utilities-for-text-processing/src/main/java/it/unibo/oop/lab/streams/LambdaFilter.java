@@ -41,7 +41,12 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
+        IDENTITY("No modifications", Function.identity()),
+        TO_LOWER("To lower case", String::toLowerCase),
+        COUNT_CHARS("To count the number of chars", Function.identity()),
+        COUNT_LINES("To count the number of lines", Function.identity()),
+        TO_ALPH_ORDER("To list all the words in alphabetical order", Function.identity()),
+        COUNT_OF_EACH_WORD("To count each word", Function.identity());
 
         private final String commandName;
         private final Function<String, String> fun;
@@ -58,7 +63,7 @@ public final class LambdaFilter extends JFrame {
 
         String translate(final String s) {
             return fun.apply(s);
-        }
+        }   
     }
 
     private LambdaFilter() {
